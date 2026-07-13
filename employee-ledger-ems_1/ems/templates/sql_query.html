@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}SQL Query Runner{% endblock %}
+
+{% block content %}
+<h2>Run SQL Query</h2>
+
+<form method="post">
+  <label for="query">Enter a SELECT query (against demo SQLite DB):</label>
+  <textarea name="query" id="query" rows="6" style="width:100%">{{ query or 'select id, name, age from student' }}</textarea>
+  <div style="margin-top:8px">
+    <button type="submit" class="btn">Run Query</button>
+    <button type="submit" name="export" value="1" class="btn">Run & Download Excel</button>
+  </div>
+</form>
+
+{% if results is not none %}
+  <h3>Results</h3>
+  {% if results|length == 0 %}
+    <p>No rows returned.</p>
+  {% else %}
+    <table class="table">
+      <thead>
+        <tr>
+          {% for c in columns %}
+          <th>{{ c }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in results %}
+        <tr>
+          {% for cell in row %}
+          <td>{{ cell }}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+{% endif %}
+
+{% endblock %}
